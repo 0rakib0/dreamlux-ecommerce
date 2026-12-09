@@ -19,7 +19,7 @@ function ProductCard({product}) {
             <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
 
                 {/* Product Image */}
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#E7EFEB]">
+                <div className="relative aspect-square overflow-hidden bg-[#E7EFEB]">
 
                     <Image
                         src={`/images/products/${product.image}`}

@@ -113,11 +113,7 @@ export default function Home() {
       
 
       <div id="collections" className="bg-white">
-        <ModernBed
-          id="beds"
-          images={bedImages}
-          viewAllHref="/category/bed"
-        />
+        <ModernBed/>
       </div>
 
       {/* FOOTER — Can be moved to components/layout/Footer.jsx */}

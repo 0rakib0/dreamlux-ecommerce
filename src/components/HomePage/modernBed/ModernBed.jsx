@@ -6,20 +6,16 @@ import Title from "@/components/shared/titleSection/Title";
 import SliderControls from "@/components/shared/SliderControls/SliderControls";
 
 import { FaBed } from "react-icons/fa";
+import getProducts from "@/utilities/getProducts";
 
 
 
 
-async function getProducts() {
-    "use cache";
-    const filePath = path.join(process.cwd(), "public", "data", "products", "bedproducts.json");
-    const file = await fs.readFile(filePath, "utf-8");
-    return JSON.parse(file);
-}
+
 
 async function ModernBed() {
 
-    const products = await getProducts();
+    const products = await getProducts("bedproducts");
 
     console.log(products)
 
