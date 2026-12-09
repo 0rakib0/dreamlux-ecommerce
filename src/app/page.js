@@ -1,4 +1,4 @@
- "use client";
+ 
 
 import CategorySection from "@/components/HomePage/categorySection/CategorySection";
 import HeroSection from "@/components/HomePage/heroSection/HeroSection";
@@ -7,7 +7,7 @@ import Service from "@/components/HomePage/ServisesSection/Service";
 import MobileBottomNav from "@/components/shared/navBar.jsx/BottomBar";
 import NavBar from "@/components/shared/navBar.jsx/NavBar";
 import Image from "next/image";
-import { useRef } from "react";
+import Link from "next/link";
 
 /*
   DREAMLUX HOME PAGE
@@ -72,10 +72,10 @@ function Footer() {
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-5 text-xs text-white/75">
-          <a href="/" className="hover:text-white">হোম</a>
-          <a href="#categories" className="hover:text-white">ক্যাটাগরি</a>
-          <a href="#collections" className="hover:text-white">কালেকশন</a>
-          <a href="https://wa.me/8801XXXXXXXXX" target="_blank" rel="noreferrer" className="hover:text-white">যোগাযোগ</a>
+          <Link href="/" className="hover:text-white">হোম</Link>
+          <Link href="/categories" className="hover:text-white">ক্যাটাগরি</Link>
+          <Link href="collections" className="hover:text-white">কালেকশন</Link>
+          <Link href="/" target="_blank" rel="noreferrer" className="hover:text-white">যোগাযোগ</Link>
         </div>
         <p className="text-xs text-white/60">
           © 2026 DreamLux Furnished. All rights reserved.

@@ -17,7 +17,7 @@ function CategorySection() {
 
 
     return (
-        <section id="categories" className="max-w-7xl mx-auto px-5 py-10 md:py-14">
+        <section id="categories" className="max-w-7xl mx-auto px-5  md:py-14">
 
             {/* Title Section */}
             <Title></Title>

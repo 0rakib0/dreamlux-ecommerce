@@ -1,0 +1,54 @@
+
+[
+  {
+    "id": 1,
+    "slug": "luxury-modern-bed",
+    "name": "Luxury Modern Bed",
+    "image": "BD-283.jpg",
+    "regularPrice": 85000,
+    "offerPrice": 72000,
+    "offerLabel": "১৫% ছাড়"
+  },
+  {
+    "id": 2,
+    "slug": "elegant-wooden-bed",
+    "name": "Elegant Wooden Bed",
+    "image": "BD-285.jpg",
+    "regularPrice": 95000,
+    "offerPrice": null
+  },
+  {
+    "id": 3,
+    "slug": "premium-upholstered-bed",
+    "name": "Premium Upholstered Bed",
+    "image": "BD-287.jpg",
+    "regularPrice": 78000,
+    "offerPrice": 69000,
+    "offerLabel": "বিশেষ অফার"
+  },
+  {
+    "id": 4,
+    "slug": "contemporary-king-bed",
+    "name": "Contemporary King Bed",
+    "image": "BD-292.jpg",
+    "regularPrice": 90000,
+    "offerPrice": null
+  },
+  {
+    "id": 5,
+    "slug": "classic-luxury-bed",
+    "name": "Classic Luxury Bed",
+    "image": "BD-293.jpg",
+    "regularPrice": 88000,
+    "offerPrice": 76000,
+    "offerLabel": "১২% ছাড়"
+  },
+  {
+    "id": 6,
+    "slug": "modern-designer-bed",
+    "name": "Modern Designer Bed",
+    "image": "BD-296.jpg",
+    "regularPrice": 82000,
+    "offerPrice": null
+  }
+]
