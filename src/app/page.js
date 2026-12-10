@@ -1,9 +1,12 @@
  
 
+import BedroomSet from "@/components/HomePage/BedroomCollection/BedroomSet";
 import CategorySection from "@/components/HomePage/categorySection/CategorySection";
+import ExclusiveSofa from "@/components/HomePage/ExclusiveSoofa/ExclusiveSofa";
 import HeroSection from "@/components/HomePage/heroSection/HeroSection";
 import ModernBed from "@/components/HomePage/modernBed/ModernBed";
 import Service from "@/components/HomePage/ServisesSection/Service";
+import WhyDreamlux from "@/components/HomePage/WhyDreamLux/WhyDreamlux";
 import MobileBottomNav from "@/components/shared/navBar.jsx/BottomBar";
 import NavBar from "@/components/shared/navBar.jsx/NavBar";
 import Image from "next/image";
@@ -110,11 +113,21 @@ export default function Home() {
 
       {/* PRODUCT COLLECTION SECTIONS */}
 
-      
-
       <div id="collections" className="bg-white">
         <ModernBed/>
       </div>
+
+      <div id="collections" className="bg-white">
+        <ExclusiveSofa></ExclusiveSofa>
+      </div>
+
+      <div id="collections" className="bg-white">
+        <BedroomSet></BedroomSet>
+      </div>
+
+      {/* Why Dreamluxfurnished section */}
+
+      <WhyDreamlux></WhyDreamlux>
 
       {/* FOOTER — Can be moved to components/layout/Footer.jsx */}
       <Footer />

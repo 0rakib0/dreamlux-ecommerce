@@ -1,6 +1,3 @@
-import fs from "fs/promises";
-import path from "path";
-
 import ProductCard from "@/components/shared/ProductCard/ProductCard";
 import Title from "@/components/shared/titleSection/Title";
 import SliderControls from "@/components/shared/SliderControls/SliderControls";
@@ -17,15 +14,14 @@ async function ModernBed() {
 
     const products = await getProducts("bedproducts");
 
-    console.log(products)
 
     return (
-        <section id="bed" className="bg-[#EDF5F2] py-10 md:py-14">
+        <section id="bed" className="bg-[#EDF5F2] md:py-14">
             <div className="max-w-7xl mx-auto px-5">
 
                 <Title
                     label="EXCLUSIVE COLLECTION"
-                    title="আধুনিক ডিজাইনের বেড"
+                    title="আমাদের জনপ্রিয় বেড"
                     icon={FaBed}
                 />
 
