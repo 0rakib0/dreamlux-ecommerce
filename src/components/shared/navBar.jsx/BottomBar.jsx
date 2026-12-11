@@ -13,14 +13,31 @@ import {
   FaQuestionCircle,
   FaShieldAlt,
   FaFileAlt,
+  FaBed,
+  FaCouch,
+  FaDoorClosed,
+  FaUtensils,
+  FaTv,
+  FaColumns,
 } from "react-icons/fa";
 
 import { HiMenuAlt2, HiX } from "react-icons/hi";
 
 const navItems = [
   { name: "হোম", icon: <FaHome />, href: "/" },
-  { name: "আমাদের পণ্য", icon: <FaClipboardList />, href: "/categories" },
+  { name: "আমাদের পণ্য", icon: <FaClipboardList /> },
   { name: "যোগাযোগ", icon: <FaWhatsapp />, href: "/contact" },
+];
+
+const categoryItems = [
+  { name: "বেড", icon: <FaBed />, href: "/category/bed" },
+  { name: "সোফা", icon: <FaCouch />, href: "/category/sofa" },
+  { name: "বেডরুম সেট", icon: <FaBed />, href: "/category/bedroom-set" },
+  { name: "আলমারি", icon: <FaDoorClosed />, href: "/category/almira" },
+  { name: "ক্যাবিনেট", icon: <FaColumns />, href: "/category/cabinet" },
+  { name: "ডাইনিং", icon: <FaUtensils />, href: "/category/dining" },
+  { name: "ড্রেসিং টেবিল", icon: <FaColumns />, href: "/category/dressing" },
+  { name: "শোকেস", icon: <FaTv />, href: "/category/showcase" },
 ];
 
 const moreItems = [
@@ -32,61 +49,103 @@ const moreItems = [
 ];
 
 export default function MobileBottomNav() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [activePopup, setActivePopup] = useState(null);
+
+  const closePopup = () => setActivePopup(null);
+
+  const togglePopup = (popup) => {
+    setActivePopup(activePopup === popup ? null : popup);
+  };
+
+  const popupItems = activePopup === "products" ? categoryItems : moreItems;
 
   return (
     <>
-      {/* More Popup Overlay */}
+      {/* Popup Overlay */}
       <div
-        onClick={() => setIsOpen(false)}
-        className={`fixed inset-0 bg-black/40 z-40 lg:hidden transition-opacity duration-300 ${
-          isOpen
-            ? "opacity-100 visible"
-            : "opacity-0 invisible pointer-events-none"
-        }`}
+        onClick={closePopup}
+        className={`fixed inset-0 bg-black/40 z-40 lg:hidden transition-opacity duration-300 ${activePopup
+          ? "opacity-100 visible"
+          : "opacity-0 invisible pointer-events-none"
+          }`}
       />
 
-      {/* More Popup */}
+      {/* Popup */}
       <div
-        className={`fixed bottom-[60px] left-0 w-full z-50 lg:hidden px-3 transition-all duration-300 ease-out ${
-          isOpen
-            ? "translate-y-0 opacity-100 visible"
-            : "translate-y-8 opacity-0 invisible pointer-events-none"
-        }`}
+        className={`fixed bottom-[65px] left-0 w-full z-50 lg:hidden px-3 transition-all duration-300 ease-out ${activePopup
+          ? "translate-y-0 opacity-100 visible"
+          : "translate-y-8 opacity-0 invisible pointer-events-none"
+          }`}
       >
-        <div className="max-w-lg mx-auto bg-white rounded-2xl shadow-2xl p-5">
+        <div className="max-w-lg mx-auto bg-white rounded-2xl shadow-2xl p-5
+    max-h-[70vh] flex flex-col">
 
+          {/* Popup Header */}
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-bold text-[#0E6B66]">
-              আরো দেখুন
-            </h3>
+            <div>
+              <h3 className="text-lg font-bold text-[#0E6B66]">
+                {activePopup === "products" ? "আমাদের পণ্য" : "আরো দেখুন"}
+              </h3>
+              <p className="text-xs text-gray-400 mt-1">
+                {activePopup === "products"
+                  ? "আপনার পছন্দের ক্যাটাগরি বেছে নিন"
+                  : "DreamLux সম্পর্কে আরো জানুন"}
+              </p>
+            </div>
 
             <button
-              onClick={() => setIsOpen(false)}
-              className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-600"
+              onClick={closePopup}
+              className="w-8 h-8 flex items-center justify-center rounded-full bg-[#EAF2EF] text-[#0E6B66] hover:bg-[#DCEBE5] transition"
               aria-label="Close menu"
             >
               <HiX size={20} />
             </button>
           </div>
 
-          <div className="space-y-1">
-            {moreItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className="flex items-center gap-3 p-3 rounded-xl text-gray-700 hover:bg-[#EAF2EF] hover:text-[#0E6B66] transition"
-              >
-                <span className="text-lg text-[#0E6B66]">
-                  {item.icon}
-                </span>
 
-                <span className="text-sm font-medium">
-                  {item.name}
-                </span>
-              </Link>
-            ))}
+          {/* Popup Items */}
+          <div className="overflow-y-auto overscroll-contain min-h-0">
+
+            {activePopup === "products" && (
+              <div className="grid grid-cols-2 gap-2">
+                {categoryItems.map((item, index) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closePopup}
+                    className="flex items-center gap-3 rounded-xl bg-[#F5F9F7] border border-[#EAF2EF] p-3 text-gray-700 hover:bg-[#EAF2EF] hover:text-[#0E6B66] transition-all"
+                  >
+                    <span className="text-lg text-[#0E6B66]">
+                      {item.icon}
+                    </span>
+                    <span className="text-sm font-semibold">
+                      {item.name}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            {activePopup === "more" && (
+              <div className="space-y-1">
+                {moreItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closePopup}
+                    className="flex items-center gap-3 p-3 rounded-xl text-gray-700 hover:bg-[#EAF2EF] hover:text-[#0E6B66] transition-all"
+                  >
+                    <span className="text-lg text-[#0E6B66]">
+                      {item.icon}
+                    </span>
+                    <span className="text-sm font-medium">
+                      {item.name}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
+
           </div>
 
         </div>
@@ -97,31 +156,47 @@ export default function MobileBottomNav() {
         <div className="grid grid-cols-4 max-w-lg mx-auto">
 
           {navItems.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className="flex flex-col items-center justify-center py-2 text-white hover:bg-white/10 transition"
-            >
-              <span className="text-xl">{item.icon}</span>
-              <span className="text-[12px] font-semibold">
-                {item.name}
-              </span>
-            </Link>
+            item.href ? (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="flex flex-col items-center justify-center py-2 text-white hover:bg-white/10 transition"
+              >
+                <span className="text-xl">{item.icon}</span>
+                <span className="text-[12px] font-semibold">
+                  {item.name}
+                </span>
+              </Link>
+            ) : (
+              <button
+                key={item.name}
+                onClick={() => togglePopup("products")}
+                className={`flex flex-col items-center justify-center py-2 text-white transition ${activePopup === "products"
+                  ? "bg-white/20"
+                  : "hover:bg-white/10"
+                  }`}
+              >
+                <span className="text-xl">
+                  {item.icon}
+                </span>
+                <span className="text-[12px] font-semibold">
+                  {item.name}
+                </span>
+              </button>
+            )
           ))}
 
           {/* More Button */}
           <button
-            onClick={() => setIsOpen(!isOpen)}
-            className={`flex flex-col items-center justify-center py-2 text-white transition ${
-              isOpen ? "bg-white/20" : "hover:bg-white/10"
-            }`}
-          >
-            <span
-              className={`text-xl transition-transform duration-300 ${
-                isOpen ? "rotate-90" : "rotate-0"
+            onClick={() => togglePopup("more")}
+            className={`flex flex-col items-center justify-center py-2 text-white transition ${activePopup === "more"
+              ? "bg-white/20"
+              : "hover:bg-white/10"
               }`}
-            >
-              {isOpen ? <HiX /> : <HiMenuAlt2 />}
+          >
+            <span className={`text-xl transition-transform duration-300 ${activePopup === "more" ? "rotate-90" : ""
+              }`}>
+              {activePopup === "more" ? <HiX /> : <HiMenuAlt2 />}
             </span>
 
             <span className="text-[12px] font-semibold">
